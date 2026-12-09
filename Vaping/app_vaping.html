@@ -28,6 +28,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .header-glow { position: absolute; right: -40px; top: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%); border-radius: 50%; pointer-events: none; }
 .lab-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85); font-size: 10px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 20px; }
 .header h1 { font-size: 32px; font-weight: 900; color: #fff; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px; text-wrap: balance; }
+.hdr-eval { position: relative; z-index: 1; margin-top: 18px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: none; border-radius: 16px; background: #fff; color: var(--pd); cursor: pointer; text-align: left; font-family: inherit; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+.hdr-eval:hover { transform: translateY(-1px); }
+.hdr-eval-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--pl); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.hdr-eval-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hdr-eval-tx strong { font-size: 16px; font-weight: 900; color: var(--p); }
+.hdr-eval-tx small { font-size: 12px; color: #78716C; font-weight: 600; }
+.hdr-eval-ar { font-size: 20px; font-weight: 900; color: var(--p); }
+.app:has(#p-evalua.on) .hdr-eval { display: none; }
+.reduce-motion .hdr-eval:hover { transform: none; }
 .header h1 em { color: #A5B4FC; font-style: normal; }
 .header p { font-size: 13px; color: rgba(255,255,255,0.6); }
 .deco { position: absolute; right: 16px; top: 36px; font-size: 76px; transform: rotate(-12deg); pointer-events: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,.25)); }
@@ -130,6 +139,14 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .det-btns { display: flex; flex-direction: column; gap: 10px; }
 .btn-yes { padding: 16px 20px; border-radius: var(--r); border: 1.5px solid #BBF7D0; background: #F0FDF4; color: #15803D; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; transition: all .12s; }
 .btn-yes:hover { background: #DCFCE7; }
+
+/* INTRO */
+.intro-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0 0 28px; padding: 0; }
+.intro-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid rgba(0,0,0,.06); border-radius: var(--r); padding: 12px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.intro-list li b { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+.intro-ico { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--pl); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.btn-start { width: 100%; padding: 16px 20px; border-radius: var(--r); border: none; background: var(--p); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: opacity .12s; display: flex; justify-content: space-between; align-items: center; }
+.btn-start:hover { opacity: .88; }
 .btn-no { padding: 16px 20px; border-radius: var(--r); border: 1.5px solid #E5E7EB; background: transparent; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; transition: all .12s; }
 .btn-no:hover { background: #F9FAFB; }
 
@@ -368,6 +385,100 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .set-note { background: var(--pl); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--text); margin-top: 12px; }
 .set-note a { color: var(--p); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+
+/* TOUR (tutorial de primera vez) */
+#tourShade { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1001; pointer-events: none; transition: opacity .18s ease; }
+#tourCard { transition: opacity .18s ease !important; }
+#tourShade.tour-hidden, #tourCard.tour-hidden { opacity: 0; }
+.reduce-motion #tourShade { transition: none; }
+#tourBlock { position: fixed; inset: 0; z-index: 1000; background: transparent; }
+#tourHole { position: fixed; z-index: 1001; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(12,10,20,.72); outline: 2px solid rgba(255,255,255,.9); outline-offset: 3px; transition: top .28s ease, left .28s ease, width .28s ease, height .28s ease; }
+#tourHole.tour-center { outline: none; width: 0 !important; height: 0 !important; }
+#tourCard { position: fixed; z-index: 1002; background: #fff; border-radius: 18px; padding: 18px 18px 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); transition: top .28s ease, left .28s ease; }
+#tourCard .tour-step { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: var(--p); margin-bottom: 6px; }
+#tourCard h4 { font-size: 17px; font-weight: 800; color: var(--text); margin: 0 0 6px; line-height: 1.25; }
+#tourCard p { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0 0 14px; }
+#tourCard .tour-bar { height: 4px; background: var(--pl); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+#tourCard .tour-bar span { display: block; height: 100%; background: var(--p); border-radius: 4px; transition: width .28s ease; }
+#tourCard .tour-btns { display: flex; align-items: center; gap: 8px; }
+#tourCard .tour-skip { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 4px; margin-right: auto; }
+#tourCard .tour-prev { background: var(--pl); color: var(--p); border: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+#tourCard .tour-next { background: var(--p); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.reduce-motion #tourHole, .reduce-motion #tourCard, .reduce-motion #tourCard .tour-bar span { transition: none; }
+.intro-note { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.45; }
+.set-btn { background: var(--pl); color: var(--p); border: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+/* Opinión del usuario */
+#opForm, #opGracias { padding: 12px 24px 0; }
+#opForm .guide-next-btn, #opGracias .guide-next-btn { width: 100%; }
+.op-q { margin: 0 0 22px; }
+.op-lbl { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.op-opt { font-weight: 500; color: #78716C; font-size: 13px; }
+.op-scale { display: flex; gap: 8px; }
+.op-scale button { flex: 1; min-height: 46px; border-radius: 12px; border: 1.5px solid #E7E5E4; background: #fff; font-size: 16px; font-weight: 700; color: var(--text); cursor: pointer; }
+.op-words button { font-size: 14px; }
+.op-scale button.sel { background: var(--p); border-color: var(--p); color: #fff; }
+.op-ends { display: flex; justify-content: space-between; font-size: 12px; color: #78716C; margin-top: 6px; }
+#opComentario { width: 100%; min-height: 96px; }
+.op-err { color: #B91C1C; font-size: 13px; font-weight: 600; min-height: 18px; margin: 0 0 10px; }
+.op-skip { display: block; width: 100%; margin-top: 10px; padding: 12px; background: none; border: none; color: #78716C; font-size: 14px; font-weight: 600; cursor: pointer; }
+.op-gracias { text-align: center; padding: 24px 8px; }
+.op-gracias-ic { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 14px; background: var(--pl); color: var(--p); font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.op-gracias h3 { margin: 0 0 8px; }
+.op-gracias p { margin: 0 0 20px; color: #57534E; font-size: 14px; line-height: 1.5; }
+#s-detect .det-screen { justify-content: flex-start; }
+#s-detect .btn-yes { background: var(--p); border-color: var(--p); color: #fff; display: flex; justify-content: space-between; }
+#s-detect .btn-yes::after { content: '→'; }
+#s-detect .btn-yes:hover { background: var(--pd); }
+/* Directorio nacional de apoyo */
+a.phone-card { text-decoration: none; color: inherit; }
+.phone-card.emergencia { background: #7F1D1D; margin-top: 8px; }
+.phone-card.emergencia .num-big { color: #FECACA; }
+.rec-bd strong { color: var(--text); }
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dir-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 99px; background: var(--pl); border: 1px solid color-mix(in srgb, var(--p) 25%, transparent); color: var(--pd); font-size: 12px; font-weight: 700; text-decoration: none; }
+.dir-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 14px 24px 0; }
+/* RUTA GUIADA (modelo IMB), igual que la app base del laboratorio */
+.ruta-wrap { padding: 20px 24px 0; }
+.ruta-welcome { background: var(--card); border: 1px solid rgba(0,0,0,.08); border-left: 4px solid var(--p); border-radius: var(--r); padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.ruta-welcome-h { font-size: 16px; font-weight: 900; color: var(--pd); margin-bottom: 6px; }
+.ruta-progress-card { background: var(--pl); border: 1.5px solid color-mix(in srgb, var(--p) 22%, transparent); border-radius: 16px; padding: 18px; margin-bottom: 22px; }
+.ruta-prog-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
+.ruta-prog-label { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--pd); }
+.ruta-prog-pct { font-size: 13px; font-weight: 900; color: var(--p); }
+.ruta-prog-track { height: 8px; background: color-mix(in srgb, var(--p) 14%, transparent); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+.ruta-prog-fill { height: 100%; background: var(--p); border-radius: 99px; transition: width .35s ease; }
+.ruta-prog-sub { font-size: 12.5px; color: var(--pd); line-height: 1.45; margin-bottom: 14px; }
+.ruta-cta { width: 100%; padding: 13px 16px; border-radius: 12px; border: none; background: var(--p); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
+.ruta-cta:hover { opacity: .92; }
+.ruta-intro-h { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #A8A29E; margin-bottom: 14px; }
+.ruta-stage { border: 1.5px solid #E7E5E4; border-radius: 16px; padding: 16px; margin-bottom: 14px; background: #fff; }
+.ruta-stage.stage-done { border-color: color-mix(in srgb, var(--p) 30%, transparent); }
+.ruta-stage-hd { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.ruta-stage-num { width: 30px; height: 30px; border-radius: 10px; background: var(--pl); color: var(--pd); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ruta-stage.stage-done .ruta-stage-num { background: var(--p); color: #fff; }
+.ruta-stage-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.25; }
+.ruta-stage-sub { font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.ruta-steps { display: flex; flex-direction: column; gap: 7px; }
+.ruta-step-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #F0EEED; background: #FAFAF9; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; font-family: inherit; }
+.ruta-step-btn:hover { border-color: var(--p); background: var(--pl); }
+.ruta-step-btn.done { background: var(--pl); border-color: color-mix(in srgb, var(--p) 25%, transparent); }
+.ruta-step-btn.next-up { border-color: var(--p); background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.ruta-step-chk { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #D6D3D1; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: transparent; flex-shrink: 0; background: #fff; }
+.ruta-step-btn.done .ruta-step-chk { background: var(--p); border-color: var(--p); color: #fff; }
+.ruta-step-btn.next-up .ruta-step-chk { border-color: var(--p); }
+.ruta-step-info { flex: 1; min-width: 0; }
+.ruta-step-name { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.ruta-step-tag { font-size: 10.5px; color: var(--p); font-weight: 700; margin-top: 1px; }
+.ruta-step-arrow { color: #A8A29E; font-size: 14px; font-weight: 700; }
+/* BARRA DE CONTINUIDAD GUIADA EN CADA PANTALLA */
+.guide-bar { margin: 24px 24px 4px; background: var(--pl); border: 1.5px solid color-mix(in srgb, var(--p) 22%, transparent); border-radius: 16px; padding: 16px; }
+.guide-meta { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--p); margin-bottom: 6px; }
+.guide-prompt { font-size: 13px; color: var(--pd); line-height: 1.45; margin-bottom: 12px; }
+.guide-next-btn { width: 100%; padding: 13px 16px; border-radius: 12px; border: none; background: var(--p); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; font-family: inherit; }
+.guide-next-btn:hover { opacity: .9; }
+.guide-ruta-link { display: block; width: 100%; margin-top: 8px; padding: 9px; border: none; background: transparent; color: var(--pd); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; font-family: inherit; }
+.header p { font-size: 13px; color: rgba(255,255,255,0.78); position: relative; line-height: 1.45; max-width: 290px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -378,15 +489,43 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
     <div class="deco">☁️</div>
     <div class="lab-tag">LEVyC · UNAM</div>
     <h1>¿Tu vape te<br><em>controla</em> a ti?</h1>
+    <p>Información científica y herramientas prácticas.</p>
+    <button type="button" class="hdr-eval" onclick="goEval('s-detect')">
+      <span class="hdr-eval-ic">📋</span>
+      <span class="hdr-eval-tx"><strong>Evalúa tu consumo</strong><small>Toma unos 2 minutos · es anónimo</small></span>
+      <span class="hdr-eval-ar">→</span>
+    </button>
+  </div>
+
+  <!-- RUTA GUIADA (inicio por defecto, igual que la app base) -->
+  <div class="panel on" id="p-ruta">
+    <div class="ruta-wrap">
+      <div class="ruta-welcome">
+        <p class="ruta-welcome-h">Te damos la bienvenida</p>
+        <p>Esta app fue creada por la UNAM para darte información y herramientas prácticas sobre el vapeo. Todo lo que hagas aquí es anónimo. Puedes seguir la ruta paso a paso o ir directo a lo que necesites.</p>
+      </div>
+      <div class="ruta-progress-card">
+        <div class="ruta-prog-top">
+          <span class="ruta-prog-label">Tu recorrido preventivo</span>
+          <span class="ruta-prog-pct" id="rutaProgPct">0%</span>
+        </div>
+        <div class="ruta-prog-track"><div class="ruta-prog-fill" id="rutaProgFill" style="width:0%"></div></div>
+        <p class="ruta-prog-sub" id="rutaProgSub">Avanza paso a paso en orden sugerido o entra directamente al tema que más te interese.</p>
+        <button type="button" class="ruta-cta" id="rutaCtaBtn" onclick="continueRuta()"><span id="rutaCtaText">Comenzar recorrido · Mitos y realidades</span><span>→</span></button>
+      </div>
+      <div class="ruta-intro-h">Mapa de 5 etapas (Modelo IMB)</div>
+      <div id="rutaTimeline"></div>
+    </div>
+    <div class="spacer-80"></div>
   </div>
 
   <!-- CONOCE -->
   <div class="panel" id="p-conoce">
 
-    <div class="scr on" id="s-apr-home">
+    <div class="scr" id="s-apr-home">
       <div class="apr-switch">
-        <button class="apr-switch-btn on" data-target="s-apr-home" onclick="goApr('s-apr-home')">🔄 Dato aleatorio</button>
         <button class="apr-switch-btn" data-target="s-apr-menu" onclick="goApr('s-apr-menu')">📚 Por tema</button>
+        <button class="apr-switch-btn on" data-target="s-apr-home" onclick="goApr('s-apr-home')">🔄 Dato aleatorio</button>
       </div>
       <div class="hero-stat" id="aprHero">
         <button class="apr-refresh-icon-btn" onclick="aprRefresh()" title="Otro dato" aria-label="Otro dato">↻</button>
@@ -394,27 +533,27 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <div class="ctx" id="aprCtx">–</div>
         <div class="src" id="aprSrc">–</div>
       </div>
-      <div class="cta-banner" onclick="goPanel('p-evalua', document.querySelectorAll('.tabs button')[1])">
-        <p>¿Cómo estás tú?<br>Evalúa tu nivel de dependencia</p>
+      <div class="cta-banner" onclick="goEval('s-detect')">
+        <p>¿Cómo estás tú?<br>Evalúa tu nivel de riesgo</p>
         <span>→</span>
       </div>
       <div class="spacer-80"></div>
     </div>
 
-    <div class="scr" id="s-apr-menu">
+    <div class="scr on" id="s-apr-menu">
       <div class="apr-switch">
-        <button class="apr-switch-btn" data-target="s-apr-home" onclick="goApr('s-apr-home')">🔄 Dato aleatorio</button>
         <button class="apr-switch-btn on" data-target="s-apr-menu" onclick="goApr('s-apr-menu')">📚 Por tema</button>
+        <button class="apr-switch-btn" data-target="s-apr-home" onclick="goApr('s-apr-home')">🔄 Dato aleatorio</button>
       </div>
       <div class="rec-hub-intro">
         <h2>Aprende por tema</h2>
-        <p>Explora la información organizada como quieras.</p>
+        <p>Explora libremente o sigue el orden sugerido de la Ruta.</p>
       </div>
       <div class="rec-modules">
-        <button class="rec-module" onclick="goApr('s-apr-cerebro')">
-          <div class="rec-module-icon">🧠</div>
-          <div class="rec-module-title">El cerebro y el cuerpo</div>
-          <div class="rec-module-sub">Qué le hace el vapeo</div>
+        <button class="rec-module" onclick="goApr('s-apr-mitos')">
+          <div class="rec-module-icon">❌</div>
+          <div class="rec-module-title">Mitos y realidades</div>
+          <div class="rec-module-sub">Lo que crees vs. lo que es</div>
         </button>
         <button class="rec-module" onclick="goApr('s-apr-mexico')">
           <div class="rec-module-icon">📊</div>
@@ -426,10 +565,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           <div class="rec-module-title">Lo básico</div>
           <div class="rec-module-sub">¿Qué es un vapeador?</div>
         </button>
-        <button class="rec-module" onclick="goApr('s-apr-mitos')">
-          <div class="rec-module-icon">❌</div>
-          <div class="rec-module-title">Mitos y realidades</div>
-          <div class="rec-module-sub">Lo que crees vs. lo que es</div>
+        <button class="rec-module" onclick="goApr('s-apr-cerebro')">
+          <div class="rec-module-icon">🧠</div>
+          <div class="rec-module-title">El cerebro y el cuerpo</div>
+          <div class="rec-module-sub">Qué le hace el vapeo</div>
         </button>
         <button class="rec-module" onclick="goApr('s-apr-riesgos')">
           <div class="rec-module-icon">⏳</div>
@@ -477,7 +616,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
               <span class="chev">›</span>
             </h4>
             <div class="effect-body">
-              Los sabores dulces y afrutados, los dispositivos discretos parecidos a memorias USB, y las sales de nicotina que eliminan el ardor al inhalar no son casualidad, son decisiones de diseño de la industria orientadas a hacer el producto más atractivo y fácil de usar para gente joven que nunca ha fumado. Entender esto no es para sentirte manipulado sin remedio, es información que te da más control sobre tu propia decisión.
+              Los sabores dulces y afrutados, los dispositivos discretos parecidos a memorias USB, y las sales de nicotina que eliminan el ardor al inhalar no son casualidad, son decisiones de diseño de la industria orientadas a hacer el producto más atractivo y fácil de usar para gente joven que nunca ha fumado.
             </div>
           </div>
           <div class="effect-item">
@@ -487,7 +626,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
               <span class="chev">›</span>
             </h4>
             <div class="effect-body">
-              EVALI (lesión pulmonar asociada al uso de cigarrillos electrónicos) es una enfermedad grave documentada, con más de 2,600 hospitalizaciones y decenas de muertes en Estados Unidos entre 2019 y 2020, asociada principalmente al acetato de vitamina E usado en algunos líquidos, sobre todo los de mercado informal. No es un riesgo teórico, son casos reales y confirmados.
+              EVALI (lesión pulmonar asociada al uso de cigarrillos electrónicos) es una enfermedad grave documentada, con más de 2,600 hospitalizaciones y decenas de muertes en Estados Unidos entre 2019 y 2020, asociada principalmente al acetato de vitamina E usado en algunos líquidos, sobre todo los de mercado informal.
             </div>
           </div>
           <div class="effect-item">
@@ -500,6 +639,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
               El calentador metálico de los vapeadores puede desprender partículas de metales pesados como níquel, estaño, plomo y cromo hacia el aerosol que inhalas, sobre todo cuando el dispositivo se calienta más de lo normal o está desgastado. Estos metales se acumulan en el cuerpo con el tiempo y se han asociado con daño pulmonar y otros efectos que la ciencia todavía está documentando, porque el vapeo es un producto relativamente nuevo.
             </div>
           </div>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 2 de 5 · Paso 4 de 14</div>
+          <p class="guide-prompt">Ahora revisa qué riesgos se acumulan con el tiempo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('cerebro')"><span>Siguiente: Riesgos a largo plazo</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -564,6 +709,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             </div>
           </div>
         </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 1 de 5 · Paso 2 de 14</div>
+          <p class="guide-prompt">Ahora veamos lo básico: qué es el vapeo y cómo actúa en tu cuerpo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('mexico')"><span>Siguiente: Lo básico</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
         <div class="spacer-80"></div>
       </div>
     </div>
@@ -581,11 +732,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           <div class="effect-item">
             <h4 onclick="toggleEff(this)">
               <span class="dot" style="background:#312E81"></span>
-              ¿Qué mide el cuestionario que contestaste?
+              ¿Qué mide el ASSIST?
               <span class="chev">›</span>
             </h4>
             <div class="effect-body">
-              El cuestionario que acabas de contestar es una adaptación de instrumentos de detección temprana de dependencia a la nicotina, pensados específicamente para el patrón de consumo de los cigarrillos electrónicos, que no siempre se parece al de un cigarro tradicional (por ejemplo, muchas caladas seguidas y espaciadas a lo largo del día). No es un diagnóstico clínico, es una herramienta para identificar señales tempranas de enganche.
+              El cuestionario que contestas en esta app es el ASSIST (Prueba de Detección de Consumo de Alcohol, Tabaco y Sustancias), desarrollado por la Organización Mundial de la Salud. Es el mismo instrumento para cualquier sustancia: pregunta qué tan seguido has consumido en los últimos 3 meses, si has sentido ganas fuertes de consumir, si te ha causado problemas, si alguien se ha preocupado por tu consumo y si has intentado dejarlo sin lograrlo. Con eso ubica tu riesgo en bajo, moderado o alto. Ha sido validado en estudiantes universitarios mexicanos. El ASSIST original pregunta por productos de tabaco; en esta app esas mismas preguntas se aplican al cigarro electrónico, con los mismos puntos de corte. No es un diagnóstico clínico, es una herramienta de detección temprana.
             </div>
           </div>
           <div class="effect-item">
@@ -608,6 +759,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
               Distintos análisis de laboratorio han encontrado nicotina en productos etiquetados como libres de nicotina, en algunos casos en concentraciones no menores. La regulación de estos productos en México y en muchos países todavía está en desarrollo, así que la etiqueta no siempre es garantía de lo que realmente contiene el líquido.
             </div>
           </div>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 2 de 5 · Paso 3 de 14</div>
+          <p class="guide-prompt">Ahora veamos qué pasa en tu cerebro y tu cuerpo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('basico')"><span>Siguiente: El cerebro y el cuerpo</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -641,6 +798,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             <button type="button" class="myth-flash-nav-btn" onclick="mythNext(event)">›</button>
           </div>
         </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 1 de 5 · Paso 1 de 14</div>
+          <p class="guide-prompt">Ahora veamos qué tan común es el consumo de vapeo en México.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('mitos')"><span>Siguiente: Datos en México</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
         <div class="spacer-80"></div>
       </div>
     </div>
@@ -654,10 +817,16 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             <div class="apr-list-item"><div class="apr-list-icon">🫁</div><div><div class="apr-list-title">Pulmones</div><div class="apr-list-text">EVALI (lesión pulmonar asociada al vapeo) es una enfermedad grave y documentada, con más de 2,600 hospitalizaciones y decenas de muertes en Estados Unidos entre 2019 y 2020, asociada principalmente al acetato de vitamina E en algunos líquidos.</div></div></div>
             <div class="apr-list-item"><div class="apr-list-icon">🧠</div><div><div class="apr-list-title">Cerebro</div><div class="apr-list-text">La nicotina afecta el desarrollo de la corteza prefrontal, la zona de decisiones y control de impulsos, que sigue madurando hasta los 25 años. La exposición en esta etapa se asocia con mayor riesgo de desarrollar dependencia a otras sustancias.</div></div></div>
             <div class="apr-list-item"><div class="apr-list-icon">🔗</div><div><div class="apr-list-title">Dependencia</div><div class="apr-list-text">Las sales de nicotina de los pods permiten inhalar dosis muy altas sin la irritación de garganta que normalmente limita el consumo, lo que puede generar dependencia igual o más rápido que con un cigarro convencional.</div></div></div>
-            <div class="apr-list-item"><div class="apr-list-icon">❓</div><div><div class="apr-list-title">Lo que no sabemos aún</div><div class="apr-list-text">Los vapeadores son un producto relativamente nuevo, así que todavía no existen datos de efectos a 30 o 40 años como sí existen para el cigarro. Eso no significa que sean seguros, significa que la ciencia todavía está documentando el panorama completo.</div></div></div>
+            <div class="apr-list-item"><div class="apr-list-icon">❓</div><div><div class="apr-list-title">Lo que no sabemos aún</div><div class="apr-list-text">Los vapeadores son un producto relativamente nuevo, así que todavía no existen datos de efectos a 30 o 40 años como sí existen para el cigarro. Eso no significa que sean seguros: la investigación sigue en curso.</div></div></div>
             <div class="apr-list-item"><div class="apr-list-icon">💭</div><div><div class="apr-list-title">Salud mental</div><div class="apr-list-text">La nicotina se ha asociado a mayor riesgo de ansiedad y depresión, especialmente en quienes empiezan a vapear en la adolescencia, cuando el cerebro es más sensible a sus efectos.</div></div></div>
             <div class="apr-list-item"><div class="apr-list-icon">⚙️</div><div><div class="apr-list-title">Metales pesados</div><div class="apr-list-text">El calentador metálico de los dispositivos puede desprender partículas de níquel, estaño, plomo y cromo hacia el aerosol que inhalas, sobre todo si el dispositivo está desgastado o se sobrecalienta.</div></div></div>
           </div>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 2 de 5 · Paso 5 de 14</div>
+          <p class="guide-prompt">Sigue la Etapa 3: una autoevaluación anónima y opcional. También puedes pasar directo a los beneficios.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('riesgos')"><span>Siguiente: Autoevaluación (ASSIST)</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -676,6 +845,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             <div class="apr-list-item"><div class="apr-list-icon">✨</div><div><div class="apr-list-title">Tranquilidad</div><div class="apr-list-text">Menos incertidumbre sobre lo que realmente estás inhalando a largo plazo, ya que la regulación de estos productos todavía está en desarrollo en muchos países, incluido México.</div></div></div>
           </div>
         </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 3 de 5 · Paso 7 de 14</div>
+          <p class="guide-prompt">Sigue la Etapa 4: identificar en qué situaciones se te antoja más o sientes presión para consumir.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('beneficios')"><span>Siguiente: Identifica tus triggers</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
         <div class="spacer-80"></div>
       </div>
     </div>
@@ -683,18 +858,18 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   </div>
 
   <!-- EVALÚA -->
-  <div class="panel on" id="p-evalua">
+  <div class="panel" id="p-evalua">
 
     <div class="scr on" id="s-detect">
       <div class="det-screen">
-        <h2>Estás en el lugar correcto.</h2>
-        <p>Esta evaluación es anónima y confidencial. Está aquí para ayudarte a entender cómo estás, sin juicios. ¿Usas cigarro electrónico actualmente?</p>
+        <div class="pnf-tag">Etapa 3 · Autoevaluación</div>
+        <h2>Conoce tu nivel de riesgo</h2>
+        <p>Esta herramienta es 100% anónima. Vas a responder el ASSIST, el cuestionario de la OMS para detectar el riesgo por consumo de sustancias: entre 1 y 6 preguntas, según tus respuestas.</p>
         <div class="det-btns">
-          <button class="btn-yes" onclick="startQ()">Sí, vapeo</button>
-          <button class="btn-no" onclick="goScr('s-norisk')">No, no vapeo</button>
+          <button type="button" class="btn-yes" onclick="startQ()">Comenzar evaluación</button>
         </div>
       </div>
-      <div class="note">Instrumento: PSECDI, Penn State Electronic Cigarette Dependence Index (Morean et al., 2018)</div>
+      <div class="note">Instrumento: ASSIST v3.1, Prueba de Detección de Consumo de Alcohol, Tabaco y Sustancias (OMS, 2010), preguntas de tabaco aplicadas al cigarro electrónico</div>
     </div>
 
     <div class="scr" id="s-quiz">
@@ -733,13 +908,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <div id="toolslist"></div>
         <button class="btn-reset" onclick="resetQ()">Volver a evaluar</button>
       </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 3 de 5 · Paso 6 de 14</div>
+          <p class="guide-prompt">Ahora mira qué ganas al reducir el consumo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('evalua')"><span>Siguiente: Beneficios de reducir</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
       <div class="spacer-80"></div>
     </div>
 
     <div class="scr" id="s-norisk">
       <div class="norisk">
         <h2>Buena decisión.</h2>
-        <p>No vapear es cada vez más difícil de sostener cuando está en todos lados. Pero los riesgos son reales, especialmente para el cerebro que todavía está en desarrollo.</p>
+        <p>Vapear es cada vez más común, pero sus riesgos son reales, sobre todo para un cerebro que todavía está en desarrollo.</p>
         <div class="fact-box">
           <strong>Lo que protege:</strong>
           Conocer el diseño deliberado detrás de los pods, tener amigos que no vapean, y saber decir "no" con firmeza sin necesidad de explicarte.
@@ -749,6 +930,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           Un solo cartucho de alta concentración puede tener la nicotina de un paquete completo de cigarros, y el cuerpo la absorbe mucho más rápido.
         </div>
         <button class="btn-volver" onclick="goScr('s-detect')">← Volver</button>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 3 de 5 · Paso 6 de 14</div>
+          <p class="guide-prompt">Ahora mira qué ganas al reducir el consumo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('evalua')"><span>Siguiente: Beneficios de reducir</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
         <div class="spacer-80"></div>
       </div>
     </div>
@@ -759,36 +946,40 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <div class="panel" id="p-recursos">
 
     <div class="scr on" id="s-rec-hub">
+      <div class="rec-hub-intro">
+        <h2>Prevén y actúa</h2>
+        <p>Habilidades, herramientas para el antojo y lugares de apoyo.</p>
+      </div>
       <div class="rec-modules">
-        <button class="rec-module" onclick="goRec('s-rec-habilidades')">
-          <div class="rec-module-icon">🧠</div>
-          <div class="rec-module-title">Habilidades</div>
-          <div class="rec-module-sub">Técnicas para el momento</div>
-        </button>
-        <button class="rec-module" onclick="openCravingHub()">
-          <div class="rec-module-icon">⏱️</div>
-          <div class="rec-module-title">Craving</div>
-          <div class="rec-module-sub">Cronómetro, respiración y carta</div>
-        </button>
-        <button class="rec-module" onclick="openRegistro()">
-          <div class="rec-module-icon">📋</div>
-          <div class="rec-module-title">Registro de consumo</div>
-          <div class="rec-module-sub">Cuenta tus caladas</div>
-        </button>
         <button class="rec-module" onclick="openTriggers()">
           <div class="rec-module-icon">🔍</div>
           <div class="rec-module-title">Identifica tus triggers</div>
           <div class="rec-module-sub">¿Cuándo vapeas más?</div>
+        </button>
+        <button class="rec-module" onclick="goRec('s-rec-habilidades')">
+          <div class="rec-module-icon">🧠</div>
+          <div class="rec-module-title">Habilidades</div>
+          <div class="rec-module-sub">Técnicas para el momento</div>
         </button>
         <button class="rec-module" onclick="goRec('s-rec-videos')">
           <div class="rec-module-icon">🎬</div>
           <div class="rec-module-title">Videos</div>
           <div class="rec-module-sub">De habilidades</div>
         </button>
+        <button class="rec-module" onclick="openCravingHub()">
+          <div class="rec-module-icon">⏱️</div>
+          <div class="rec-module-title">Craving</div>
+          <div class="rec-module-sub">Cronómetro, respiración y carta</div>
+        </button>
         <button class="rec-module" onclick="openCarta()">
           <div class="rec-module-icon">✍️</div>
           <div class="rec-module-title">Carta de compromiso</div>
           <div class="rec-module-sub">Escríbete a ti mismo</div>
+        </button>
+        <button class="rec-module" onclick="openRegistro()">
+          <div class="rec-module-icon">📋</div>
+          <div class="rec-module-title">Registro de consumo</div>
+          <div class="rec-module-sub">Cuenta tus caladas</div>
         </button>
         <button class="rec-module" onclick="goRec('s-rec-contactos')">
           <div class="rec-module-icon">📍</div>
@@ -806,7 +997,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <div class="skill-hero">
           <div class="tag">Habilidad · Presión de pares</div>
           <h3>Cuando todo tu grupo tiene pod</h3>
-          <p>No necesitas explicar por qué no vapeas. "No gracias" es una respuesta completa. Si insisten: "en serio, no". La firmeza en el tono hace más que cualquier razón.</p>
+          <p>No necesitas explicar por qué no vapeas. "No gracias" es una respuesta completa. Si insisten: "en serio, no".</p>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 4 de 5 · Paso 9 de 14</div>
+          <p class="guide-prompt">Mira videos cortos sobre asertividad, negociación y toma de decisiones.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('habilidades')"><span>Siguiente: Videos de habilidades</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -840,6 +1037,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             </div>
             <div class="video-list-arrow">›</div>
           </button>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 4 de 5 · Paso 11 de 14</div>
+          <p class="guide-prompt">Sigue la Etapa 5: escribe tus razones en una carta privada para ti.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('craving')"><span>Siguiente: Carta de compromiso</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -913,9 +1116,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
             <div class="rec-icon">📋</div>
             <div style="flex:1">
               <div class="rec-title">Los usuarios subestiman mucho su consumo</div>
-              <div class="rec-bd">El dispositivo es discreto y fácil de ignorar. Ver el número real, día por día, cambia la perspectiva.</div>
+              <div class="rec-bd">El dispositivo es discreto y fácil de ignorar. Anotarlo día por día te muestra cuánto consumes en realidad.</div>
             </div>
           </div>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 5 de 5 · Paso 13 de 14</div>
+          <p class="guide-prompt">Por último: los teléfonos y lugares gratuitos donde pedir ayuda.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('registro')"><span>Siguiente: Números y lugares</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -926,7 +1135,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <button class="btn-volver" onclick="goRec('s-rec-hub')">← Volver</button>
         <div class="rec-module-body" id="triggersIntro">
           <h3>Identifica tus triggers</h3>
-          <p class="apr-prose">¿Cuando estás aburrido o nervioso? ¿Con tu grupo de amigos? Elige las situaciones en las que más se te antoja vapear. Conocer el patrón es la base de cualquier cambio real.</p>
+          <p class="apr-prose">¿Cuando estás aburrido o nervioso? ¿Con tu grupo de amigos? Elige las situaciones en las que más se te antoja vapear. Conocer tu patrón te ayuda a prepararte.</p>
           <div class="goals-grid" id="triggersGrid"></div>
           <button class="btn-next" onclick="showTriggerResults()" style="width:100%">Ver mis resultados</button>
           <p class="triggers-source">Basado en los dominios del Adolescent E-Cigarette Consequences Questionnaire (AECQ, adaptado del Adolescent Smoking Consequences Questionnaire), un instrumento validado en adolescentes sobre las razones que llevan a vapear.</p>
@@ -935,6 +1144,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           <h3>Tus triggers principales</h3>
           <div id="triggersResultList"></div>
           <button class="btn-volver" onclick="editTriggers()" style="width:100%; margin-top:16px">Volver a elegir</button>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 4 de 5 · Paso 8 de 14</div>
+          <p class="guide-prompt">Ahora practica cómo decir que no y cómo frenar el impulso.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('triggers')"><span>Siguiente: Habilidades: di NO y STOP</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -946,6 +1161,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <div class="video-section">
           <h3>Videos de habilidades</h3>
           <div class="video-list" id="videoList"></div>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 4 de 5 · Paso 10 de 14</div>
+          <p class="guide-prompt">Ahora conoce qué hacer en el momento en que aparece el antojo.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('videos')"><span>Siguiente: Manejo del craving</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -964,25 +1185,126 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
       </div>
     </div>
 
+    <div class="scr" id="s-rec-opinion">
+      <div class="rec-module-screen">
+        <button class="btn-volver" onclick="goRuta()">← Volver</button>
+        <div class="rec-hub-intro">
+          <h2>Tu opinión sobre la app</h2>
+          <p>Son 4 preguntas y es anónimo. Nos sirve para mejorar la app.</p>
+        </div>
+        <div id="opForm">
+          <div class="op-q">
+            <div class="op-lbl">1. ¿Qué tan útil te pareció la app?</div>
+            <div class="op-scale" data-q="utilidad" role="group" aria-label="Utilidad de 1 a 5">
+              <button type="button" onclick="opPick(this)" data-v="1">1</button><button type="button" onclick="opPick(this)" data-v="2">2</button><button type="button" onclick="opPick(this)" data-v="3">3</button><button type="button" onclick="opPick(this)" data-v="4">4</button><button type="button" onclick="opPick(this)" data-v="5">5</button>
+            </div>
+            <div class="op-ends"><span>Nada útil</span><span>Muy útil</span></div>
+          </div>
+          <div class="op-q">
+            <div class="op-lbl">2. ¿Qué tan fácil fue usarla?</div>
+            <div class="op-scale" data-q="facilidad" role="group" aria-label="Facilidad de 1 a 5">
+              <button type="button" onclick="opPick(this)" data-v="1">1</button><button type="button" onclick="opPick(this)" data-v="2">2</button><button type="button" onclick="opPick(this)" data-v="3">3</button><button type="button" onclick="opPick(this)" data-v="4">4</button><button type="button" onclick="opPick(this)" data-v="5">5</button>
+            </div>
+            <div class="op-ends"><span>Muy difícil</span><span>Muy fácil</span></div>
+          </div>
+          <div class="op-q">
+            <div class="op-lbl">3. ¿Se la recomendarías a alguien?</div>
+            <div class="op-scale op-words" data-q="recomendaria" role="group" aria-label="¿La recomendarías?">
+              <button type="button" onclick="opPick(this)" data-v="si">Sí</button><button type="button" onclick="opPick(this)" data-v="tal vez">Tal vez</button><button type="button" onclick="opPick(this)" data-v="no">No</button>
+            </div>
+          </div>
+          <div class="op-q">
+            <div class="op-lbl">4. ¿Qué cambiarías o qué te faltó? <span class="op-opt">(opcional)</span></div>
+            <textarea class="reflection-input" id="opComentario" maxlength="500" placeholder="Escribe aquí. No pongas tu nombre ni datos personales."></textarea>
+          </div>
+          <p class="op-err" id="opErr"></p>
+          <button type="button" class="guide-next-btn" onclick="enviarOpinion()"><span>Enviar opinión</span><span>→</span></button>
+          <button type="button" class="op-skip" onclick="goRuta()">Ahora no</button>
+        </div>
+        <div id="opGracias" class="op-gracias" hidden>
+          <div class="op-gracias-ic">✓</div>
+          <h3>¡Gracias por tu opinión!</h3>
+          <p>La recibimos de forma anónima. Si después quieres cambiarla, puedes volver a enviarla desde Ajustes.</p>
+          <button type="button" class="guide-next-btn" onclick="goRuta()"><span>Volver a mi Ruta</span><span>→</span></button>
+        </div>
+        <div class="spacer-80"></div>
+      </div>
+    </div>
     <div class="scr" id="s-rec-contactos">
       <div class="rec-module-screen">
         <button class="btn-volver" onclick="goRec('s-rec-hub')">← Volver</button>
-        <div class="phone-card">
+        <div class="rec-hub-intro">
+          <h2>Números y lugares de apoyo</h2>
+          <p>Instituciones con cobertura nacional. Orientación, consejería y tratamiento gratuitos y confidenciales.</p>
+        </div>
+        <a class="phone-card" href="tel:8009112000">
           <div class="ph-icon">📞</div>
           <div>
-            <div class="num-big">800-911-2000</div>
-            <p>CONADIC · Gratuito · Confidencial · 24 hrs</p>
+            <div class="num-big">Línea de la Vida · 800 911 2000</div>
+            <p>CONASAMA · Gratuita, confidencial y anónima · 24 horas, los 365 días · Todo el país</p>
+          </div>
+        </a>
+        <a class="phone-card emergencia" href="tel:911">
+          <div class="ph-icon">🚨</div>
+          <div>
+            <div class="num-big">Emergencias · 911</div>
+            <p>Si hay riesgo inmediato para tu vida o la de alguien más</p>
+          </div>
+        </a>
+        <div class="section-body">
+          <h3>¿Te preocupa un amigo o familiar?</h3>
+          <div class="effect-item">
+            <h4 onclick="toggleEff(this)"><span class="dot" style="background:#F59E0B"></span>Señales tempranas y cómo acercarte sin juzgar<span class="chev">›</span></h4>
+            <div class="effect-body">
+              <strong>Señales orientativas (no diagnósticas):</strong> cambios bruscos de sueño o de rendimiento escolar, aislamiento repentino, cambios de ánimo frecuentes o desinterés por actividades habituales.<br><br>
+              <strong>Qué SÍ hacer:</strong> hablar en privado cuando no esté bajo los efectos, escuchar antes de opinar y decirle que te preocupa.<br><br>
+              <strong>Qué EVITAR:</strong> amenazas, gritos, sermones o etiquetas que estigmatizan. También puedes pedir orientación gratuita para ti en las líneas de este directorio.
+            </div>
           </div>
         </div>
         <div class="rec-section" style="padding-bottom:0">
-          <h3>También disponibles</h3>
-          <div class="rec-item">
-            <div class="rec-icon">🏥</div>
-            <div>
-              <div class="rec-title">CAPA</div>
-              <div class="rec-sub">Centros de Atención Primaria · Sin costo</div>
+          <h3>Instituciones nacionales</h3>
+          <div class="rec-item" onclick="toggleRec(this)">
+            <div class="rec-icon">💚</div>
+            <div style="flex:1">
+              <div class="rec-title">Centros de Integración Juvenil (CIJ)</div>
+              <div class="rec-sub">Prevención, consejería y tratamiento en todo el país</div>
+              <div class="rec-bd">Red nacional con unidades en todos los estados. Ofrece orientación, consejería psicológica, tratamiento y apoyo a familias, también por teléfono y WhatsApp. En la atención presencial puede haber una cuota según un estudio socioeconómico.
+                <div class="dir-links">
+                  <a class="dir-chip" href="tel:5552121212">📞 55 5212 1212</a>
+                  <a class="dir-chip" href="https://wa.me/525545551212" target="_blank" rel="noopener">💬 WhatsApp 55 4555 1212</a>
+                  <a class="dir-chip" href="https://www.gob.mx/salud/cij" target="_blank" rel="noopener">🌐 gob.mx/salud/cij</a>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="rec-item" onclick="toggleRec(this)">
+            <div class="rec-icon">🏥</div>
+            <div style="flex:1">
+              <div class="rec-title">CECOSAMA (antes UNEME-CAPA)</div>
+              <div class="rec-sub">Centros Comunitarios de Salud Mental y Adicciones · Gratuitos</div>
+              <div class="rec-bd">Red pública de la Secretaría de Salud con más de 340 centros en todo el país. Ofrecen detección temprana, consejo breve, tratamiento ambulatorio y orientación a familias, sin costo.
+                <div class="dir-links">
+                  <a class="dir-chip" href="tel:8009112000">📞 Ubicar mi centro: 800 911 2000</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rec-item" onclick="toggleRec(this)">
+            <div class="rec-icon">🫁</div>
+            <div style="flex:1">
+              <div class="rec-title">Clínicas de tabaquismo IMSS e ISSSTE</div>
+              <div class="rec-sub">Si tienes seguridad social: tratamiento para dejar la nicotina</div>
+              <div class="rec-bd">En el IMSS pide apoyo para dejar de fumar en tu Unidad de Medicina Familiar. El ISSSTE tiene clínicas de tabaquismo en todo el país. Ofrecen consejería, terapia psicológica y, cuando aplica, medicamento. Sirve también para dejar la nicotina del vapeador. Si no tienes seguridad social, la Línea de la Vida y los CECOSAMA también te atienden.
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="dir-note">Toca cada institución para ver sus datos. Directorio revisado en diciembre de 2026.</p>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 5 de 5 · Paso final (14 de 14)</div>
+          <p class="guide-prompt">Este es el último paso del recorrido. Al completarlo te haremos 4 preguntas rápidas sobre la app.</p>
+          <button type="button" class="guide-next-btn" onclick="terminarRecorrido()"><span>Completar recorrido</span><span>✓</span></button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -1020,6 +1342,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           </div>
           <button class="btn-next" onclick="cartaSign()" style="width:100%; margin-top:16px">Firmar mi carta</button>
         </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 5 de 5 · Paso 12 de 14</div>
+          <p class="guide-prompt">Sigue con tu calendario privado para registrar tu consumo día a día.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('carta')"><span>Siguiente: Registro de consumo</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
+        </div>
         <div class="spacer-80"></div>
       </div>
     </div>
@@ -1033,6 +1361,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           <div class="carta-doc" id="cartaFinalDoc"></div>
           <div class="carta-reminder">Cada vez que sientas un impulso o un craving, lee esta carta.</div>
           <button class="btn-back" onclick="cartaStart(); goRec('s-rec-carta');" style="width:100%; margin-top:16px">Escribir una carta nueva</button>
+        </div>
+        <div class="guide-bar">
+          <div class="guide-meta">Etapa 5 de 5 · Paso 12 de 14</div>
+          <p class="guide-prompt">Sigue con tu calendario privado para registrar tu consumo día a día.</p>
+          <button type="button" class="guide-next-btn" onclick="completeAndNext('carta')"><span>Siguiente: Registro de consumo</span><span>→</span></button>
+          <button type="button" class="guide-ruta-link" onclick="goRuta()">Ver mapa completo de la Ruta</button>
         </div>
         <div class="spacer-80"></div>
       </div>
@@ -1072,24 +1406,50 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
           </div>
           <label class="set-toggle"><input type="checkbox" id="prefReduceMotion" onchange="setReduceMotion(this.checked)" aria-label="Reducir animaciones"><span></span></label>
         </div>
+        <div class="set-row set-row-inline">
+          <div>
+            <div class="set-label">Tutorial de la app</div>
+            <div class="set-desc">Vuelve a ver el recorrido por todas las secciones.</div>
+          </div>
+          <button type="button" class="set-btn" onclick="replayTour()">Ver tutorial</button>
+        </div>
+        <div class="set-row set-row-inline">
+          <div>
+            <div class="set-label">Progreso del recorrido</div>
+            <div class="set-desc">Reinicia las marcas de pasos completados en tu Ruta.</div>
+          </div>
+          <button type="button" class="set-btn" onclick="resetRutaProgress()">Reiniciar</button>
+        </div>
       </div>
 
       <h3 class="set-h">Privacidad</h3>
       <div class="set-card">
         <ul class="set-list">
           <li><span class="ic">🔒</span>No necesitas cuenta ni dar tu nombre, correo o teléfono.</li>
-          <li><span class="ic">📱</span>Tu registro de consumo, tu carta de compromiso y tus triggers se guardan solo en este dispositivo. No se envían a ningún servidor.</li>
-          <li><span class="ic">📝</span>Las respuestas de la evaluación no se guardan: al salir o volver a evaluar se borran.</li>
+          <li><span class="ic">📱</span>Tu avance en la ruta, tu registro de consumo, tu carta y tus triggers se guardan solo en este dispositivo.</li>
+          <li><span class="ic">📊</span>Tu resultado anónimo de la autoevaluación (puntaje y semáforo, sin nombre ni contacto) se envía a la hoja del laboratorio para investigación. Tus respuestas por pregunta se guardan solo como números (q1, q2...). Si contestas la encuesta de opinión, tus respuestas también se envían de forma anónima. Tu carta y tus reflexiones NO se envían.</li>
           <li><span class="ic">🎤</span>Si usas el dictado por voz, el reconocimiento lo hace tu navegador y puede procesar el audio en línea.</li>
           <li><span class="ic">🧹</span>Si borras los datos del navegador o desinstalas la app, lo guardado se pierde.</li>
         </ul>
       </div>
 
+      <h3 class="set-h">Tu opinión</h3>
+      <div class="set-card">
+        <div class="set-row set-row-inline">
+          <div>
+            <div class="set-label">¿Qué te pareció la app?</div>
+            <div class="set-desc">4 preguntas rápidas y anónimas para mejorarla.</div>
+          </div>
+          <button type="button" class="set-btn" onclick="abrirOpinion()">Opinar</button>
+        </div>
+      </div>
+
       <h3 class="set-h">Acerca de</h3>
       <div class="set-card">
-        <div class="set-kv"><span class="k">Versión</span><span class="v">1.0</span></div>
-        <div class="set-kv"><span class="k">Instrumento</span><span class="v">PSECDI</span></div>
-        <div class="set-kv"><span class="k">Referencia</span><span class="v">Penn State Electronic Cigarette Dependence Index (Morean et al., 2018)</span></div>
+        <div class="set-kv"><span class="k">Versión</span><span class="v">2.0 · Ruta Guiada</span></div>
+        <div class="set-kv"><span class="k">Diseño preventivo</span><span class="v">Modelo IMB + Inoculación</span></div>
+        <div class="set-kv"><span class="k">Instrumento</span><span class="v">ASSIST v3.1</span></div>
+        <div class="set-kv"><span class="k">Referencia</span><span class="v">Prueba de Detección de Consumo de Alcohol, Tabaco y Sustancias (OMS, 2010). Validada en universitarios mexicanos (Tiburcio et al., 2016)</span></div>
       </div>
       <div class="set-note">Esta app es una herramienta de orientación y no sustituye el diagnóstico ni la atención de un profesional de la salud. Si necesitas hablar con alguien: Línea de la Vida <a href="tel:8009112000">800 911 2000</a>, gratuita y 24 horas.</div>
 
@@ -1111,62 +1471,70 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 </div>
 
 <div class="bnav">
-  <button class="on" id="bn0" onclick="goPanel('p-evalua',document.querySelectorAll('.tabs button')[0],this)">
-    <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-    Evalúa
+  <button class="on" id="bn0" onclick="goRuta()">
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+    Ruta
   </button>
-  <button id="bn1" onclick="goPanel('p-recursos',document.querySelectorAll('.tabs button')[1],this)">
+  <button id="bn1" onclick="goPanel('p-conoce', null, this); goApr('s-apr-menu');">
     <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    Recursos
-  </button>
-  <button id="bn2" onclick="goPanel('p-conoce',document.querySelectorAll('.tabs button')[2],this)">
-    <svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 4 3 3 0 0 0 1.5 5A3 3 0 0 0 8 19a3 3 0 0 0 3-1V6a2 2 0 0 0-2-2z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 4 3 3 0 0 1-1.5 5A3 3 0 0 1 16 19a3 3 0 0 1-3-1V6a2 2 0 0 1 2-2z"/><path d="M9 9c.7.4 1.5.4 2 0M13 9c.5.4 1.3.4 2 0M9 13c.7.4 1.5.4 2 0M13 13c.5.4 1.3.4 2 0"/></svg>
     Aprende
   </button>
-  <button id="bn3" onclick="goPanel('p-ajustes',document.querySelectorAll('.tabs button')[3],this)">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  <button id="bn2" onclick="goPanel('p-recursos', null, this); goRec('s-rec-hub');">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Recursos
+  </button>
+  <button id="bn3" onclick="goPanel('p-ajustes', null, this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     Ajustes
   </button>
 </div>
 
 <script>
+/* Cuestionario: ASSIST v3.1, Prueba de Detección de Consumo de Alcohol,
+   Tabaco y Sustancias (OMS, 2010). Mismo instrumento en las 3 apps; cada app
+   aplica las preguntas a su sustancia. Validado en universitarios mexicanos
+   (Tiburcio et al., Adicciones 2016). Reglas oficiales: P1 "No" termina la
+   prueba; P2 "Nunca" salta a P6 y P7; P5 no se aplica a tabaco/nicotina; la
+   P8 (uso inyectado) se omite porque no aplica a esta sustancia. Puntaje de
+   la sustancia = suma de P2 a P7. Cortes: alcohol 0-10 bajo, 11-26 moderado,
+   27+ alto; tabaco/nicotina 0-3 bajo, 4-26 moderado, 27+ alto. */
+const ASSIST_TOBACCO = true;
+const ASSIST_CUTS = [3, 26];
+const ASSIST_MAX = 31;
 const Qs = [
-  "¿Vapeas de forma automática sin darte cuenta?",
-  "¿Sientes urgencia de vapear cuando no tienes el dispositivo?",
-  "¿Regresas por tu dispositivo si lo olvidaste en casa?",
-  "¿Vapeas apenas te levantas o muy temprano en el día?",
-  "¿La cantidad de caladas ha aumentado con el tiempo?",
-  "¿Te resulta difícil pasar un día completo sin vapear?",
-  "¿Terminas vapeando más de lo que planeabas?",
-  "¿Te pones ansioso o irritable cuando no puedes vapear?",
-  "¿Has intentado dejar de vapear pero no pudiste?",
-  "¿Sigues vapeando aunque en el fondo quisieras parar?"
+  { id: "p1", t: "¿Alguna vez en tu vida has consumido cigarro electrónico o vapeador (pods, vapes desechables, etc.)?", o: [{l:"No",v:0},{l:"Sí",v:1}] },
+  { id: "p2", t: "En los últimos 3 meses, ¿con qué frecuencia has consumido vapeador?", o: [{l:"Nunca",v:0},{l:"1 o 2 veces",v:2},{l:"Mensualmente",v:3},{l:"Semanalmente",v:4},{l:"Diariamente o casi diariamente",v:6}] },
+  { id: "p3", t: "En los últimos 3 meses, ¿con qué frecuencia has sentido un fuerte deseo o ansias de consumir vapeador?", o: [{l:"Nunca",v:0},{l:"1 o 2 veces",v:3},{l:"Mensualmente",v:4},{l:"Semanalmente",v:5},{l:"Diariamente o casi diariamente",v:6}] },
+  { id: "p4", t: "En los últimos 3 meses, ¿con qué frecuencia tu consumo de vapeador te ha causado problemas de salud, sociales, legales o económicos?", o: [{l:"Nunca",v:0},{l:"1 o 2 veces",v:4},{l:"Mensualmente",v:5},{l:"Semanalmente",v:6},{l:"Diariamente o casi diariamente",v:7}] },
+  { id: "p5", t: "En los últimos 3 meses, ¿con qué frecuencia dejaste de hacer lo que normalmente se esperaba de ti por tu consumo de vapeador?", o: [{l:"Nunca",v:0},{l:"1 o 2 veces",v:5},{l:"Mensualmente",v:6},{l:"Semanalmente",v:7},{l:"Diariamente o casi diariamente",v:8}] },
+  { id: "p6", t: "¿Algún amigo, familiar u otra persona ha mostrado alguna vez preocupación por tu consumo de vapeador?", o: [{l:"No, nunca",v:0},{l:"Sí, en los últimos 3 meses",v:6},{l:"Sí, pero no en los últimos 3 meses",v:3}] },
+  { id: "p7", t: "¿Has intentado alguna vez reducir o dejar de consumir vapeador y no lo has logrado?", o: [{l:"No, nunca",v:0},{l:"Sí, en los últimos 3 meses",v:6},{l:"Sí, pero no en los últimos 3 meses",v:3}] }
 ];
 const OPTS = [{ l: "Nunca", v: 0 }, { l: "A veces", v: 1 }, { l: "Seguido", v: 2 }];
 
 const TOOLS = {
   green: [
-    { t: "El mecanismo de los pods", b: "Las sales de nicotina permiten concentraciones altísimas sin el ardor que las haría insoportables. El cerebro adolescente crea dependencia mucho más rápido. Conocer esto es la primera herramienta." },
-    { t: "Identifica tus triggers", b: "¿Cuándo sientes tentación de empezar? Ver a amigos vapear, el estrés, el aburrimiento, las redes. Reconocerlos antes te pone en ventaja." }
+    { t: "El mecanismo de los pods", b: "Las sales de nicotina permiten concentraciones altísimas sin el ardor que las haría insoportables. El cerebro adolescente crea dependencia mucho más rápido." },
+    { t: "Identifica tus triggers", b: "¿Cuándo sientes tentación de empezar? Ver a amigos vapear, el estrés, el aburrimiento, las redes. Reconocerlos te ayuda a anticiparte." }
   ],
   yellow: [
-    { t: "Registra tu consumo real", b: "Anota cuántas caladas das por día durante una semana. El dispositivo es discreto y fácil de ignorar, ver el número real cambia la perspectiva." },
-    { t: "Zonas sin dispositivo", b: "Reglas concretas: no vapear en el cuarto, no llevarlo a la escuela, no vapear la primera hora del día. Cada límite físico es un paso real hacia recuperar el control." },
-    { t: "El craving tiene fecha de vencimiento", b: "El impulso de vapear es una ola: sube, llega a su pico y baja en 3-5 minutos sin que hagas nada. Cronométralo, observar que pasa cambia tu relación con él." },
+    { t: "Registra tu consumo real", b: "Anota cuántas caladas das por día durante una semana. El dispositivo es discreto y fácil de ignorar, anotarlo te muestra cuánto consumes en realidad." },
+    { t: "Zonas sin dispositivo", b: "Reglas concretas: no vapear en el cuarto, no llevarlo a la escuela, no vapear la primera hora del día." },
+    { t: "El craving tiene fecha de vencimiento", b: "El impulso de vapear es una ola: sube, llega a su pico y baja en 3-5 minutos sin que hagas nada. Cronométralo y verás que pasa solo." },
     { t: "Sustitución simple", b: "Ante el impulso: agua fría, chicle, respiraciones. El objetivo es interrumpir el ciclo automático, no necesitas resistirlo con fuerza." }
   ],
   red: [
     { t: "Respiración 4-7-8", b: "<strong>Inhala 4s → aguanta 7s → exhala 8s.</strong> Repite 3 veces. Activa el sistema parasimpático y reduce la ansiedad del craving en menos de 2 minutos." },
     { t: "Reducción progresiva de puffs", b: "Decide un máximo de caladas por día y bájalo cada semana. No necesitas dejarlo de golpe, la reducción gradual funciona mejor y es sostenible." },
-    { t: "Habla con alguien", b: "Decirle a una persona cercana que quieres reducir activa un compromiso real. No tienes que resolverlo solo." },
-    { t: "Línea de apoyo", b: "<strong>CONADIC 800-911-2000</strong>, gratuita, confidencial, 24 hrs. Los CAPA ofrecen orientación sin costo en tu ciudad." }
+    { t: "Habla con alguien", b: "Decirle a una persona cercana que quieres reducir activa un compromiso real." },
+    { t: "Línea de apoyo", b: "<strong>Línea de la Vida 800 911 2000</strong> (CONASAMA): gratuita, confidencial, 24 horas, todo el país. Los <strong>CECOSAMA</strong> y las clínicas de tabaquismo del IMSS e ISSSTE te ayudan a dejar la nicotina." }
   ]
 };
 
 const RES = {
-  green: { zone: "Zona Verde", lbl: "Dependencia mínima", cls: "g", desc: "Tu consumo no muestra señales importantes de dependencia. Buen momento para aprender a reconocer los factores de riesgo antes de que se desarrollen." },
-  yellow: { zone: "Zona Amarilla", lbl: "Dependencia moderada", cls: "y", desc: "El vapeo está empezando a influir en tus decisiones. No es tarde, estas herramientas funcionan especialmente bien en esta etapa." },
-  red: { zone: "Zona Roja", lbl: "Dependencia alta", cls: "r", desc: "Tu consumo muestra una dependencia significativa. Los pods están diseñados para esto, con apoyo concreto, se puede recuperar el control." }
+  green: { zone: "Zona Verde", lbl: "Riesgo bajo", cls: "g", desc: "Con tu patrón actual de consumo, el riesgo de tener problemas de salud o de otro tipo por el vapeo es bajo. Conocer los riesgos te ayuda a mantenerlo así." },
+  yellow: { zone: "Zona Amarilla", lbl: "Riesgo moderado", cls: "y", desc: "Con tu patrón actual, tienes riesgo de tener problemas de salud, sociales, económicos o legales por el vapeo, y ese riesgo crece si sigues igual. Las herramientas de Recursos pueden ayudarte a reducirlo." },
+  red: { zone: "Zona Roja", lbl: "Riesgo alto", cls: "r", desc: "Tu consumo te pone en riesgo alto de tener problemas importantes de salud, sociales, económicos o legales, y probablemente de dependencia. Te recomendamos buscar apoyo profesional. En Números y lugares hay opciones gratuitas." }
 };
 
 const VIDEOS = [
@@ -1223,18 +1591,16 @@ function mythPrev(e) { if (e) e.stopPropagation(); mythIdx = (mythIdx - 1 + MYTH
 function mythNext(e) { if (e) e.stopPropagation(); mythIdx = (mythIdx + 1) % MYTH_CARDS.length; renderMythCard(); }
 renderMythCard();
 
-let cur = 0, ans = Array(10).fill(null);
+let cur = 0, ans = {};
 let tsecs = 180, tdefault = 180, trunning = false, tint = null;
 
 function goPanel(id, tabBtn, navBtn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
   document.getElementById(id).classList.add('on');
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
   document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('on'));
-  tabBtn?.classList.add('on');
   if (navBtn) navBtn.classList.add('on');
-  else { const m={'p-evalua':'bn0','p-recursos':'bn1','p-conoce':'bn2','p-ajustes':'bn3'}; document.getElementById(m[id])?.classList.add('on'); }
-  window.scrollTo(0,0);
+  else { const m = {'p-ruta':'bn0','p-evalua':'bn0','p-conoce':'bn1','p-recursos':'bn2','p-ajustes':'bn3'}; document.getElementById(m[id])?.classList.add('on'); }
+  window.scrollTo(0, 0);
 }
 
 function goScr(id) {
@@ -1606,32 +1972,56 @@ function stopBreathe() {
 async function startQ() {
   beginQuiz();
 }
-function beginQuiz() { cur = 0; ans = Array(10).fill(null); renderQ(); goScr('s-quiz'); }
+function beginQuiz() { cur = 0; ans = {}; renderQ(); goScr('s-quiz'); }
 
-function renderQ() {
-  document.getElementById('qpf').style.width = `${(cur/10)*100}%`;
-  document.getElementById('qctr').textContent = `${cur+1} de 10`;
-  document.getElementById('qtext').textContent = Qs[cur];
-  document.getElementById('qbtn').textContent = cur===9 ? 'Ver resultado' : 'Siguiente';
-  document.getElementById('qopts').innerHTML = OPTS.map(o =>
-    `<button class="q-opt${ans[cur]===o.v?' on':''}" onclick="pick(${o.v})">${o.l}</button>`).join('');
+/* Ruta de preguntas según las reglas de salto del ASSIST. Mientras P1/P2 no
+   tengan respuesta se asume la ruta completa, para que el contador no mienta. */
+function assistPath() {
+  const p = ['p1'];
+  if (ans.p1 === 0) return p;
+  p.push('p2');
+  if (ans.p2 === 0) return p.concat(['p6', 'p7']);
+  p.push('p3', 'p4');
+  if (!ASSIST_TOBACCO) p.push('p5');
+  return p.concat(['p6', 'p7']);
 }
 
-function pick(v) { ans[cur] = v; renderQ(); }
+function renderQ() {
+  const path = assistPath();
+  const q = Qs.find(function (x) { return x.id === path[cur]; });
+  const last = cur === path.length - 1;
+  document.getElementById('qpf').style.width = `${(cur / path.length) * 100}%`;
+  document.getElementById('qctr').textContent = `${cur + 1} de ${path.length}`;
+  document.getElementById('qtext').textContent = q.t;
+  document.getElementById('qbtn').textContent = !last ? 'Siguiente' : (ans.p1 === 0 ? 'Continuar' : 'Ver resultado');
+  document.getElementById('qopts').innerHTML = q.o.map(o =>
+    `<button class="q-opt${ans[q.id]===o.v?' on':''}" onclick="pick(${o.v})">${o.l}</button>`).join('');
+}
+
+function pick(v) { ans[assistPath()[cur]] = v; renderQ(); }
 
 function nextQ() {
-  if (ans[cur]===null) {
+  const path = assistPath();
+  if (ans[path[cur]] === undefined) {
     document.querySelectorAll('.q-opt').forEach(b => { b.style.borderColor='#F59E0B'; setTimeout(()=>b.style.borderColor='',700); });
     return;
   }
-  if (cur<9) { cur++; renderQ(); } else finishQuiz();
+  if (cur < path.length - 1) { cur++; renderQ(); } else finishQuiz();
 }
 
-function prevQ() { if(cur>0){cur--;renderQ();} }
+function prevQ() { if (cur > 0) { cur--; renderQ(); } }
 
 function finishQuiz() {
-  lastScore = ans.reduce((a,b)=>a+(b||0),0);
-  lastZone = lastScore<=7?'green':lastScore<=15?'yellow':'red';
+  if (ans.p1 === 0) {
+    lastScore = 0; lastZone = 'green'; lastEvalLabel = 'Nunca ha consumido';
+    markStepDone('evalua'); saveEvalResult(); goScr('s-norisk'); return;
+  }
+  /* solo cuentan las preguntas de la ruta final (P2 a P7), no respuestas viejas de una rama abandonada */
+  lastScore = assistPath().slice(1).reduce(function (a, id) { return a + (ans[id] || 0); }, 0);
+  lastZone = lastScore <= ASSIST_CUTS[0] ? 'green' : lastScore <= ASSIST_CUTS[1] ? 'yellow' : 'red';
+  lastEvalLabel = RES[lastZone].lbl;
+  markStepDone('evalua');
+  saveEvalResult();
   showRes();
 }
 
@@ -1642,7 +2032,7 @@ function showRes() {
   document.getElementById('rzone').textContent = r.zone;
   document.getElementById('rlabel').textContent = r.lbl;
   document.getElementById('rlabel').className = `res-label ${r.cls}`;
-  document.getElementById('rscore').textContent = `Puntuación PSECDI: ${score}/20`;
+  document.getElementById('rscore').textContent = `Puntuación ASSIST: ${score}/${ASSIST_MAX}`;
   document.getElementById('rdesc').textContent = r.desc;
   ['sg','sy','sr'].forEach((id,i)=>{
     const el=document.getElementById(id), cls=['g','y','r'][i], lev=['green','yellow','red'][i];
@@ -1663,7 +2053,7 @@ function toggleTool(el) {
   if(!was){hd.classList.add('open');bd.classList.add('open');}
 }
 
-function resetQ() { cur=0;ans=Array(10).fill(null); renderQ();goScr('s-detect'); }
+function resetQ() { cur = 0; ans = {}; goScr('s-detect'); }
 
 function toggleEff(h) { const bd=h.nextElementSibling,was=h.classList.contains('open'); h.classList.toggle('open',!was); bd.classList.toggle('open',!was); }
 
@@ -1733,7 +2123,7 @@ function openCravingTimer() {
 
 renderQ();
 
-let lastScore = 0, lastZone = 'green';
+let lastScore = 0, lastZone = 'green', lastEvalLabel = '';
 
 /* Identifica tus triggers: autorreporte basado en los dominios del
    Adolescent E-Cigarette Consequences Questionnaire (AECQ), adaptado del
@@ -1861,6 +2251,321 @@ function setReduceMotion(on) {
   document.documentElement.classList.toggle('reduce-motion', rm);
   document.getElementById('prefReduceMotion').checked = rm;
 })();
+
+/* =========================================================
+   RUTA GUIADA (modelo IMB), misma lógica que la app base del
+   laboratorio: 5 etapas, 14 pasos, progreso en localStorage.
+   ========================================================= */
+const RUTA_KEY = 'vaping_ruta_progress';
+const RUTA_STAGES = [
+  { num: 1, title: 'Mitos y realidad en México', sub: 'Rompe creencias comunes y contrasta con cifras reales', steps: ['mitos', 'mexico'] },
+  { num: 2, title: 'Ciencia del vapeo y tu cuerpo', sub: 'Qué es, qué pasa en tu cerebro y cuerpo, y sus riesgos', steps: ['basico', 'cerebro', 'riesgos'] },
+  { num: 3, title: 'Autoevaluación y beneficios', sub: 'Evalúa tu riesgo con el ASSIST y conoce qué ganas al reducir', steps: ['evalua', 'beneficios'] },
+  { num: 4, title: 'Entrenamiento en habilidades', sub: 'Triggers, decir NO, técnica STOP, videos y craving', steps: ['triggers', 'habilidades', 'videos', 'craving'] },
+  { num: 5, title: 'Compromiso y red de apoyo', sub: 'Carta personal, registro privado y directorio de ayuda', steps: ['carta', 'registro', 'contactos'] }
+];
+const RUTA_STEPS = [
+  { id: 'mitos', stage: 1, name: 'Mitos y realidades', open: function() { goPanel('p-conoce'); goApr('s-apr-mitos'); } },
+  { id: 'mexico', stage: 1, name: 'Datos en México', open: function() { goPanel('p-conoce'); goApr('s-apr-mexico'); } },
+  { id: 'basico', stage: 2, name: 'Lo básico', open: function() { goPanel('p-conoce'); goApr('s-apr-basico'); } },
+  { id: 'cerebro', stage: 2, name: 'El cerebro y el cuerpo', open: function() { goPanel('p-conoce'); goApr('s-apr-cerebro'); } },
+  { id: 'riesgos', stage: 2, name: 'Riesgos a largo plazo', open: function() { goPanel('p-conoce'); goApr('s-apr-riesgos'); } },
+  { id: 'evalua', stage: 3, name: 'Autoevaluación (ASSIST)', open: function() { goEval('s-detect'); } },
+  { id: 'beneficios', stage: 3, name: 'Beneficios de reducir', open: function() { goPanel('p-conoce'); goApr('s-apr-beneficios'); } },
+  { id: 'triggers', stage: 4, name: 'Identifica tus triggers', open: function() { goPanel('p-recursos'); openTriggers(); } },
+  { id: 'habilidades', stage: 4, name: 'Habilidades: di NO y STOP', open: function() { goPanel('p-recursos'); goRec('s-rec-habilidades'); } },
+  { id: 'videos', stage: 4, name: 'Videos de habilidades', open: function() { goPanel('p-recursos'); goRec('s-rec-videos'); } },
+  { id: 'craving', stage: 4, name: 'Manejo del craving', open: function() { goPanel('p-recursos'); openCravingHub(); } },
+  { id: 'carta', stage: 5, name: 'Carta de compromiso', open: function() { goPanel('p-recursos'); openCarta(); } },
+  { id: 'registro', stage: 5, name: 'Registro de consumo', open: function() { goPanel('p-recursos'); openRegistro(); } },
+  { id: 'contactos', stage: 5, name: 'Números y lugares', open: function() { goPanel('p-recursos'); goRec('s-rec-contactos'); } }
+];
+function loadRutaDone() { try { const a = JSON.parse(localStorage.getItem(RUTA_KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function saveRutaDone(a) { try { localStorage.setItem(RUTA_KEY, JSON.stringify(a)); } catch (e) {} }
+function markStepDone(id) { const d = loadRutaDone(); if (d.indexOf(id) === -1) { d.push(id); saveRutaDone(d); } renderRuta(); }
+function openStep(id) { const s = RUTA_STEPS.find(function (x) { return x.id === id; }); if (s) s.open(); }
+function completeAndNext(id) {
+  markStepDone(id);
+  const i = RUTA_STEPS.findIndex(function (x) { return x.id === id; });
+  if (i !== -1 && i < RUTA_STEPS.length - 1) RUTA_STEPS[i + 1].open(); else goRuta();
+}
+function continueRuta() {
+  const d = loadRutaDone();
+  const n = RUTA_STEPS.find(function (s) { return d.indexOf(s.id) === -1; });
+  (n || RUTA_STEPS[0]).open();
+}
+function resetRutaProgress() { saveRutaDone([]); renderRuta(); goRuta(); }
+function renderRuta() {
+  const done = loadRutaDone(), total = RUTA_STEPS.length, count = RUTA_STEPS.filter(function (s) { return done.indexOf(s.id) !== -1; }).length;
+  const pct = Math.round(count / total * 100);
+  const next = RUTA_STEPS.find(function (s) { return done.indexOf(s.id) === -1; });
+  const $ = function (id) { return document.getElementById(id); };
+  if ($('rutaProgPct')) $('rutaProgPct').textContent = pct + '% (' + count + '/' + total + ')';
+  if ($('rutaProgFill')) $('rutaProgFill').style.width = pct + '%';
+  if (count === 0) {
+    $('rutaProgSub').textContent = 'Avanza paso a paso en orden sugerido o entra directamente al tema que más te interese.';
+    $('rutaCtaText').textContent = 'Comenzar recorrido · ' + RUTA_STEPS[0].name;
+  } else if (next) {
+    $('rutaProgSub').textContent = 'Llevas ' + count + ' de ' + total + ' estaciones exploradas. Retoma justo donde te quedaste.';
+    $('rutaCtaText').textContent = 'Continuar · ' + next.name;
+  } else {
+    $('rutaProgSub').textContent = '¡Completaste las 5 etapas! Puedes volver a cualquier herramienta cuando la necesites.';
+    $('rutaCtaText').textContent = 'Repasar desde el inicio';
+  }
+  const wrap = $('rutaTimeline'); if (!wrap) return;
+  wrap.innerHTML = RUTA_STAGES.map(function (st) {
+    const ss = st.steps.map(function (id) { return RUTA_STEPS.find(function (x) { return x.id === id; }); });
+    const all = ss.every(function (s) { return done.indexOf(s.id) !== -1; });
+    return '<div class="ruta-stage' + (all ? ' stage-done' : '') + '"><div class="ruta-stage-hd"><div class="ruta-stage-num">' + (all ? '✓' : st.num) + '</div>' +
+      '<div><div class="ruta-stage-title">' + st.title + '</div><div class="ruta-stage-sub">' + st.sub + '</div></div></div><div class="ruta-steps">' +
+      ss.map(function (s) {
+        const isDone = done.indexOf(s.id) !== -1, isNext = next && next.id === s.id;
+        return '<button type="button" class="ruta-step-btn' + (isDone ? ' done' : '') + (isNext ? ' next-up' : '') + '" onclick="openStep(\'' + s.id + '\')">' +
+          '<span class="ruta-step-chk">' + (isDone ? '✓' : '') + '</span><div class="ruta-step-info"><div class="ruta-step-name">' + s.name + '</div>' +
+          (isNext ? '<div class="ruta-step-tag">Siguiente paso sugerido</div>' : '') + '</div><span class="ruta-step-arrow">→</span></button>';
+      }).join('') + '</div></div>';
+  }).join('');
+}
+function goRuta() { renderRuta(); goPanel('p-ruta', null, document.getElementById('bn0')); }
+function goEval(id) { goPanel('p-evalua'); goScr(id); }
+
+/* =========================================================
+   ENVÍO A LA HOJA DE GOOGLE DEL LABORATORIO (igual que la app base)
+   Mientras GOOGLE_SHEET_URL diga PEGA_AQUI no se envía nada.
+   Ver Code/Tesis/Hojas_de_datos/INSTRUCCIONES.md
+   ========================================================= */
+var LEVYC_CONFIG = {
+  GOOGLE_SHEET_URL: 'PEGA_AQUI',
+  SUSTANCIA: 'vaping',
+  VERSION_APP: 'v2.0 - Ruta Guiada + ASSIST'
+};
+function getAnonId() {
+  try {
+    var k = 'vaping_anon_id', id = localStorage.getItem(k);
+    if (!id) { id = 'anon-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); localStorage.setItem(k, id); }
+    return id;
+  } catch (e) { return 'anon-sin-id'; }
+}
+function sheetReady() { return LEVYC_CONFIG.GOOGLE_SHEET_URL && LEVYC_CONFIG.GOOGLE_SHEET_URL.indexOf('PEGA_AQUI') === -1; }
+function postToSheet(datos) {
+  return fetch(LEVYC_CONFIG.GOOGLE_SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos), keepalive: true });
+}
+function guardarPendiente(datos) {
+  try { var p = JSON.parse(localStorage.getItem('vaping_pendientes_hoja') || '[]'); p.push(datos); localStorage.setItem('vaping_pendientes_hoja', JSON.stringify(p)); } catch (e) {}
+}
+/* q1..q7 = P1..P7 del ASSIST. Las preguntas que el ASSIST salta quedan vacías (no 0). */
+function saveEvalResult() {
+  try {
+    if (!sheetReady()) return;
+    var respuestas = {};
+    ['p1','p2','p3','p4','p5','p6','p7'].forEach(function (id, i) { respuestas['q' + (i + 1)] = ans[id] === undefined ? '' : ans[id]; });
+    var datos = {
+      id_anonimo: getAnonId(), sustancia: LEVYC_CONFIG.SUSTANCIA, instrumento: 'assist',
+      puntaje_total: lastScore, puntaje_maximo: ASSIST_MAX, zona: lastZone, etiqueta_zona: lastEvalLabel || '',
+      respuestas: respuestas, version_app: LEVYC_CONFIG.VERSION_APP, consentimiento_anonimo: 'si - anonimo'
+    };
+    if (!navigator.onLine) { guardarPendiente(datos); return; }
+    postToSheet(datos).catch(function () { guardarPendiente(datos); });
+  } catch (e) {}
+}
+/* Opinión del usuario (anónima). Va a la pestaña "Opiniones" de la misma hoja. */
+var opResp = {};
+function abrirOpinion() {
+  opResp = {};
+  document.querySelectorAll('#s-rec-opinion .op-scale button').forEach(function (b) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); });
+  var c = document.getElementById('opComentario'); if (c) c.value = '';
+  document.getElementById('opErr').textContent = '';
+  document.getElementById('opForm').hidden = false;
+  document.getElementById('opGracias').hidden = true;
+  goPanel('p-recursos', null, document.getElementById('bn2'));
+  goRec('s-rec-opinion');
+}
+function opPick(btn) {
+  var g = btn.parentNode;
+  g.querySelectorAll('button').forEach(function (b) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('sel'); btn.setAttribute('aria-pressed', 'true');
+  opResp[g.getAttribute('data-q')] = btn.getAttribute('data-v');
+  document.getElementById('opErr').textContent = '';
+}
+function enviarOpinion() {
+  if (!opResp.utilidad || !opResp.facilidad || !opResp.recomendaria) {
+    document.getElementById('opErr').textContent = 'Contesta las preguntas 1, 2 y 3 para enviar.';
+    return;
+  }
+  var datos = {
+    tipo: 'opinion', id_anonimo: getAnonId(), sustancia: LEVYC_CONFIG.SUSTANCIA,
+    utilidad: Number(opResp.utilidad), facilidad: Number(opResp.facilidad), recomendaria: opResp.recomendaria,
+    comentario: (document.getElementById('opComentario').value || '').trim().slice(0, 500),
+    pasos_completados: loadRutaDone().length, version_app: LEVYC_CONFIG.VERSION_APP
+  };
+  try { localStorage.setItem(LEVYC_CONFIG.SUSTANCIA + '_opinion_enviada', new Date().toISOString()); } catch (e) {}
+  if (sheetReady()) {
+    if (!navigator.onLine) guardarPendiente(datos);
+    else postToSheet(datos).catch(function () { guardarPendiente(datos); });
+  }
+  document.getElementById('opForm').hidden = true;
+  document.getElementById('opGracias').hidden = false;
+  window.scrollTo(0, 0);
+}
+function terminarRecorrido() { markStepDone('contactos'); abrirOpinion(); }
+function reintentarPendientes() {
+  try {
+    if (!sheetReady()) return;
+    var p = JSON.parse(localStorage.getItem('vaping_pendientes_hoja') || '[]');
+    if (!p.length) return;
+    localStorage.setItem('vaping_pendientes_hoja', '[]');
+    p.forEach(function (d) { postToSheet(d).catch(function () { guardarPendiente(d); }); });
+  } catch (e) {}
+}
+
+/* Tutorial de primera vez (2026-12-07): sombrea la pantalla y va señalando
+   cada pestaña y sus secciones. Se muestra solo la primera vez (localStorage);
+   se puede repetir desde Ajustes > Preferencias > Ver tutorial. */
+const TOUR_KEY = 'tour_done_vaping_v1';
+function tourNav(panel, nav) { goPanel(panel, null, document.getElementById(nav)); }
+const TOUR_STEPS = [
+  { title: 'Bienvenido', text: 'Te mostramos en un minuto cómo funciona la app. Abajo tienes un menú con 4 pestañas: Ruta, Aprende, Recursos y Ajustes. Las vamos a recorrer una por una. Puedes saltar el tutorial cuando quieras.', go: function(){ goRuta(); } },
+  { sel: '.hdr-eval', title: 'Lo más importante', text: 'Con este botón evalúas tu consumo con el cuestionario ASSIST de la OMS. Es anónimo y ves tu resultado al instante. Siempre está aquí arriba.' },
+  { sel: '.ruta-progress-card', tab: 'bn0', title: 'Ruta · Tu recorrido', text: 'Empezamos en la pestaña Ruta (iluminada abajo). La app te muestra un recorrido de 14 pasos. Un paso es una pantalla corta: un tema para leer, tu autoevaluación o una herramienta práctica. Aquí ves cuántos pasos llevas y este botón te lleva al siguiente que te falta.', go: function(){ goRuta(); } },
+  { sel: '#rutaTimeline .ruta-stage', idx: 0, title: 'Ruta · Las etapas', text: 'Los 14 pasos se agrupan en 5 etapas, de lo informativo a lo práctico. Esta es la Etapa 1 y cada renglón es uno de sus pasos: tócalo para abrirlo. Al terminar un paso se marca con ✓. Puedes seguir el orden o saltar al que quieras.' },
+  { sel: '#rutaTimeline .ruta-step-btn[onclick*="evalua"]', title: 'Ruta · Tu autoevaluación', text: 'Este paso de la Etapa 3 es el cuestionario ASSIST de la OMS: entre 1 y 6 preguntas. Al final ves tu nivel de riesgo y qué significa.' },
+  { sel: '#s-apr-menu .apr-switch-btn[data-target="s-apr-menu"]', tab: 'bn1', title: 'Aprende · Por tema', text: 'Cambiamos a la pestaña Aprende (iluminada abajo). En «Por tema» está toda la información sobre el vapeo, ordenada por temas, con datos reales y sus fuentes.', go: function(){ tourNav('p-conoce','bn1'); goApr('s-apr-menu'); } },
+  { sel: '#s-apr-menu .apr-switch-btn[data-target="s-apr-home"]', title: 'Aprende · Dato aleatorio', text: 'Si tienes poco tiempo, aquí aparece un dato interesante distinto cada vez.' },
+  { sel: '#s-apr-menu .rec-modules', title: 'Aprende · Los temas', text: 'Mitos y realidades, datos de México, lo básico, qué pasa en tu cerebro y cuerpo, riesgos a largo plazo y beneficios de reducir. Son los mismos temas que vas viendo en la Ruta.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="openTriggers"]', tab: 'bn2', title: 'Recursos · Identifica tus triggers', text: 'Cambiamos a la pestaña Recursos (iluminada abajo): herramientas prácticas. Aquí eliges las situaciones en las que más se te antoja vapear y recibes consejos para cada una.', go: function(){ tourNav('p-recursos','bn2'); goRec('s-rec-hub'); } },
+  { sel: '#s-rec-hub .rec-module[onclick*="s-rec-habilidades"]', title: 'Recursos · Habilidades', text: 'Técnicas cortas para usar en el momento: decir que no, frenar el impulso y decidir con calma.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="s-rec-videos"]', title: 'Recursos · Videos', text: 'Videos cortos para practicar habilidades como la asertividad, la negociación y la toma de decisiones.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="openCravingHub"]', title: 'Recursos · Craving', text: 'Para cuando se te antoja vapear: un cronómetro para dejar pasar el antojo, las zonas sin dispositivo, una guía de respiración y tu carta de compromiso.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="openCarta"]', title: 'Recursos · Carta de compromiso', text: 'Te guía paso a paso para escribirte una carta con tus razones y metas para cambiar.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="openRegistro"]', title: 'Recursos · Registro de consumo', text: 'Un calendario para anotar cada día cuánto consumiste. Así ves tu patrón real.' },
+  { sel: '#s-rec-hub .rec-module[onclick*="s-rec-contactos"]', title: 'Recursos · Números y lugares', text: 'Instituciones de todo el país, gratuitas y confidenciales, a donde puedes acudir si necesitas ayuda.' },
+  { sel: '#p-ajustes .set-card', idx: 0, tab: 'bn3', title: 'Ajustes · Preferencias', text: 'Cambiamos a la pestaña Ajustes (iluminada abajo). Aquí ajustas el texto, el cronómetro y las animaciones, o repites este tutorial.', go: function(){ tourNav('p-ajustes','bn3'); } },
+  { sel: '#p-ajustes .set-card', idx: 1, title: 'Ajustes · Privacidad', text: 'No necesitas cuenta. Tu avance, tu registro y tu carta se quedan en tu teléfono. Solo el resultado anónimo de la autoevaluación se envía al laboratorio para investigación.' },
+  { sel: '#p-ajustes .set-card', idx: 2, title: 'Ajustes · Tu opinión', text: 'Aquí nos cuentas qué te pareció la app con 4 preguntas anónimas. También te las mostramos al terminar el recorrido.' },
+  { sel: '#p-ajustes .set-note', title: 'Ajustes · Si necesitas hablar con alguien', text: 'La Línea de la Vida (800 911 2000) es gratuita y atiende 24 horas.' },
+  { title: '¡Listo!', text: 'Ya conoces la app. Empieza tu recorrido desde la Ruta cuando quieras.', go: function(){ goRuta(); }, last: true }
+];
+let tourIdx = 0, tourEls = null, tourWaitId = 0;
+function tourTarget(s) {
+  if (!s.sel) return null;
+  const el = document.querySelectorAll(s.sel)[s.idx || 0];
+  return el && el.offsetParent !== null ? el : null;
+}
+function tourTab(s) { return s.tab ? document.getElementById(s.tab) : null; }
+function startTour() {
+  if (tourEls) return;
+  const block = document.createElement('div'); block.id = 'tourBlock';
+  const wrap = document.createElement('div');
+  /* sombra con varios "huecos" (máscara SVG): así se pueden iluminar la sección y su pestaña a la vez */
+  wrap.innerHTML = '<svg id="tourShade" aria-hidden="true"><defs><mask id="tourMask"><rect width="100%" height="100%" fill="white"/><g id="tourCuts"></g></mask></defs>' +
+    '<rect width="100%" height="100%" fill="rgba(12,10,20,.72)" mask="url(#tourMask)"/><g id="tourRings"></g></svg>';
+  const shade = wrap.firstChild;
+  const card = document.createElement('div'); card.id = 'tourCard';
+  card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true');
+  card.innerHTML = '<div class="tour-bar"><span></span></div><div class="tour-step"></div><h4></h4><p></p>' +
+    '<div class="tour-btns"><button class="tour-skip" type="button">Saltar</button><button class="tour-prev" type="button">Atrás</button><button class="tour-next" type="button">Siguiente</button></div>';
+  document.body.append(block, shade, card);
+  card.querySelector('.tour-skip').onclick = endTour;
+  card.querySelector('.tour-prev').onclick = function(){ showTourStep(tourIdx - 1, -1); };
+  card.querySelector('.tour-next').onclick = function(){ tourIdx >= TOUR_STEPS.length - 1 ? endTour() : showTourStep(tourIdx + 1, 1); };
+  tourEls = { block: block, shade: shade, card: card };
+  window.addEventListener('resize', placeTour);
+  document.addEventListener('keydown', tourKeys);
+  showTourStep(0, 1);
+}
+function tourKeys(e) {
+  if (!tourEls) return;
+  if (e.key === 'Escape') endTour();
+  else if (e.key === 'ArrowRight') tourEls.card.querySelector('.tour-next').click();
+  else if (e.key === 'ArrowLeft' && tourIdx > 0) showTourStep(tourIdx - 1, -1);
+}
+function showTourStep(i, dir) {
+  if (i < 0 || i >= TOUR_STEPS.length) return;
+  /* reaplica la navegación del paso con "go" más cercano (sirve al ir atrás o al saltar pasos) */
+  for (let k = i; k >= 0; k--) { if (TOUR_STEPS[k].go) { TOUR_STEPS[k].go(); break; } }
+  const s = TOUR_STEPS[i];
+  if (s.sel && !tourTarget(s)) return showTourStep(i + dir, dir); /* elemento no existe: saltarlo */
+  tourIdx = i;
+  const c = tourEls.card, n = TOUR_STEPS.length;
+  c.querySelector('.tour-step').textContent = (i + 1) + ' de ' + n;
+  c.querySelector('h4').textContent = s.title;
+  c.querySelector('p').textContent = s.text;
+  c.querySelector('.tour-bar span').style.width = ((i + 1) / n * 100) + '%';
+  c.querySelector('.tour-prev').style.display = i === 0 ? 'none' : '';
+  c.querySelector('.tour-skip').style.display = s.last ? 'none' : '';
+  c.querySelector('.tour-next').textContent = s.last ? 'Empezar' : (i === 0 ? 'Comenzar recorrido' : 'Siguiente');
+  /* se oculta mientras se desplaza la pantalla y aparece ya en su lugar final (sin "brincar") */
+  tourEls.shade.classList.add('tour-hidden'); c.classList.add('tour-hidden');
+  const el = tourTarget(s);
+  let targetY = window.scrollY;
+  if (el) {
+    const r = el.getBoundingClientRect();
+    const tab = tourTab(s), bottomLimit = (tab ? tab.getBoundingClientRect().top : window.innerHeight - 70) - 8;
+    const block = r.height + c.offsetHeight + 36;
+    const want = block <= bottomLimit ? (bottomLimit - block) / 2 + 8 : 16;
+    const reduce = document.documentElement.classList.contains('reduce-motion');
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.min(maxY, Math.max(0, window.scrollY + r.top - want));
+    window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  const id = ++tourWaitId;
+  let last = -1, stable = 0; const t0 = Date.now();
+  (function wait() {
+    if (id !== tourWaitId || !tourEls) return;
+    /* espera a que la pantalla llegue a su destino y se quede quieta */
+    const arrived = Math.abs(window.scrollY - targetY) < 2;
+    if (arrived && Math.abs(window.scrollY - last) < 0.5) stable++; else stable = 0;
+    last = window.scrollY;
+    if (stable >= 2 || Date.now() - t0 > 900) {
+      /* red de seguridad: si el desplazamiento animado no llegó, salta directo al destino */
+      if (!arrived) window.scrollTo(0, targetY);
+      placeTour();
+      tourEls.shade.classList.remove('tour-hidden'); c.classList.remove('tour-hidden');
+      c.querySelector('.tour-next').focus({ preventScroll: true });
+    } else setTimeout(wait, 30);
+  })();
+}
+function placeTour() {
+  if (!tourEls) return;
+  const s = TOUR_STEPS[tourIdx], el = tourTarget(s), tab = tourTab(s), c = tourEls.card;
+  const app = document.querySelector('.app') || document.body;
+  const ar = app.getBoundingClientRect();
+  const left = Math.max(16, ar.left + 16);
+  c.style.width = (Math.min(ar.right, window.innerWidth) - 16 - left) + 'px'; c.style.left = left + 'px';
+  const pad = 6, holes = [];
+  [el, tab].forEach(function (x) { if (x) { const r = x.getBoundingClientRect(); holes.push({ x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 }); } });
+  const rect = function (h, extra) { return '<rect x="' + h.x + '" y="' + h.y + '" width="' + h.w + '" height="' + h.h + '" rx="14" ' + extra + '/>'; };
+  document.getElementById('tourCuts').innerHTML = holes.map(function (h) { return rect(h, 'fill="black"'); }).join('');
+  document.getElementById('tourRings').innerHTML = holes.map(function (h) { return rect({ x: h.x - 3, y: h.y - 3, w: h.w + 6, h: h.h + 6 }, 'fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2"'); }).join('');
+  const ch = c.offsetHeight;
+  if (!el) { c.style.top = Math.max(16, (window.innerHeight - ch) / 2) + 'px'; return; }
+  const r = el.getBoundingClientRect(), gap = 16;
+  const bottomLimit = (tab ? tab.getBoundingClientRect().top - pad - 6 : window.innerHeight) - 12;
+  let top = r.bottom + pad + gap;
+  if (top + ch > bottomLimit) {
+    const above = r.top - pad - gap - ch;
+    /* si no cabe ni arriba ni abajo (pantallas chicas), la tarjeta va abajo y deja ver el inicio del elemento */
+    top = above >= 12 ? above : bottomLimit - ch;
+  }
+  c.style.top = Math.max(12, top) + 'px';
+}
+function endTour() {
+  if (!tourEls) return;
+  tourWaitId++;
+  tourEls.block.remove(); tourEls.shade.remove(); tourEls.card.remove(); tourEls = null;
+  window.removeEventListener('resize', placeTour);
+  document.removeEventListener('keydown', tourKeys);
+  try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+  goApr('s-apr-menu'); goRec('s-rec-hub');
+  goRuta();
+}
+function replayTour() { startTour(); }
+(function initTour() {
+  let done = false;
+  try { done = localStorage.getItem(TOUR_KEY) === '1'; } catch (e) {}
+  if (!done) window.addEventListener('load', function(){ setTimeout(startTour, 400); });
+})();
+(function initRuta() { renderRuta(); reintentarPendientes(); })();
 </script>
 </body>
 </html>

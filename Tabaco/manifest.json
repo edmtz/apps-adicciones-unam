@@ -1,7 +1,7 @@
 {
   "name": "CheckTabaco · UNAM",
   "short_name": "CheckTabaco",
-  "description": "Evalúa tu relación con el tabaco (HONC)",
+  "description": "Evalúa tu relación con el tabaco (ASSIST · OMS)",
   "start_url": "./app_tabaco.html",
   "display": "standalone",
   "background_color": "#FAFAF9",

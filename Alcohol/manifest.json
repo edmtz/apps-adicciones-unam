@@ -1,7 +1,7 @@
 {
   "name": "CheckAlcohol · UNAM",
   "short_name": "CheckAlcohol",
-  "description": "Evalúa tu relación con el alcohol (AUDIT · OMS)",
+  "description": "Evalúa tu relación con el alcohol (ASSIST · OMS)",
   "start_url": "./app_alcohol.html",
   "display": "standalone",
   "background_color": "#FFF8F9",
